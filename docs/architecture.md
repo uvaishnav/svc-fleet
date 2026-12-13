@@ -28,6 +28,10 @@ Implement and verify migrations in a local Supabase stack or a development envir
 
 The confirmed pilot records already have Billing identity and ledger history. Active vehicle data can render before it has a Fleet profile. Preserve historical identifier values on existing equipment rows and introduce explicit Fleet machine identifiers. For new road vehicles, validate a complete registration against existing rows before creating a shared record. A new tipper stays in onboarding until its registration is verified. Its provisional label belongs to onboarding.
 
+## Phase 1 implementation
+
+The first migration adds `vehicle_profiles`, `vehicle_meter_readings`, and `fleet_operators`. The `fleet_can_access()` function checks whether the current Auth user is enrolled. `fleet_create_vehicle()` runs as the signed-in operator and creates the Billing vehicle and Fleet profile in one transaction. The latest reading view uses the reading date and then the row ID, with invoker rights.
+
 ## Proposed migrations by phase
 
 Table names describe the planned schema. The Phase 1 implementation should follow the actual column types and constraints of the shared project.

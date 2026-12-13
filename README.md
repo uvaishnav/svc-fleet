@@ -14,12 +14,22 @@ SVC Fleet records spending and shows cash remaining before company GST settlemen
 | [Progress and build phases](docs/progress.md) | Implementation order, dependencies, and acceptance checks |
 | [Changelog](docs/changelog.md) | Changes delivered by date |
 
-## Repository setup
+## Run locally
 
-**Product name** SVC Fleet  
-**GitHub repository** `svc-fleet`  
-**Runtime** A separately deployed React, TypeScript, and Vite PWA with Supabase Auth, Postgres, and Storage.
+Use Node.js 22.12 or newer.
 
-Place these files at the root of the new repository. The next development task is [Phase 1 in the build plan](docs/progress.md#phase-1-vehicle-profiles-and-pwa-foundation). Shared database migrations are maintained in this repository and use the hosted project’s single migration history. See [Architecture](docs/architecture.md#repository-and-release-ownership).
+```sh
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+In your local environment file, set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to the shared project's API URL and publishable key. The existing Fleet operator can sign in with the same email and password they use for SVC Billing.
+
+Run `npm run build` to type-check the app and generate the installable bundle in `dist/`. Run `npm run preview` to test the production service worker. The host serves the built files over HTTPS for installation outside localhost.
+
+## Shared database
+
+Fleet-owned SQL is in `supabase/migrations/`. Apply a new migration to the shared project once. The first migration adds vehicle profiles, meter history, and an operator allowlist. Supabase administrators manage membership using the existing Auth user ID. Keep memberships, credentials, and source documents outside the repository. See [Architecture](docs/architecture.md#repository-and-release-ownership).
 
 The initial pilot uses an existing tipper and a Hyundai excavator, with a second tipper’s documents to exercise fitness and PUC reminders. A new tipper can enter the shared register when its full registration is verified.

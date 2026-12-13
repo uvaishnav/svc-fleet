@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0 · Fleet foundation
+
+- Added existing-account sign-in and a Fleet-only access check.
+- Added the searchable vehicle register, profile forms, verified registration entry, and meter history.
+- Added the installable PWA shell and the shared Supabase migration for profiles, readings, and operator membership.
+
 ## Project setup
 
 ### Added

@@ -2,9 +2,11 @@
 
 ## Current status
 
-**Phase 0 complete · specification and discovery.** The shared schema was verified read-only. The Google Drive review inventoried 20 PDFs across the tippers and the Hyundai. A local test recovered 35 of 47 Hyundai installment rows with a basic check of row number, date, and the principal-plus-interest total. The full repayment schedule needs a review and correction flow before activation. The Fleet application, database migrations, and Billing GST view are implementation work in the phases below.
+**Phase 1 implemented.** SVC Fleet has an installable PWA, password sign-in through the shared project, a vehicle register, a profile editor, new-vehicle onboarding, and meter history. The additive migration is applied to the shared Supabase project and the approved existing account is enrolled.
 
-**Next milestone** Phase 1 starts with the Fleet repository, a shared development schema, and a usable profile screen. The new tipper can enter the active shared register after its full registration is verified. Its setup is independent of the initial pilot.
+**Verification** The production build and local PostgreSQL tests passed for the operator gate, profile updates, atomic vehicle creation, duplicate registrations, and meter ordering. A live read verified one Fleet operator and the four existing active vehicles. The real-account sign-in and installation on a physical phone remain pilot acceptance checks.
+
+**Next milestone** Phase 2 covers private files, document extraction, renewals, and reminders. The new tipper can enter the active shared register once its full registration is verified.
 
 ## Phase 1. Vehicle profiles and PWA foundation
 
